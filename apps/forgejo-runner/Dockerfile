@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM gitea/runner-images:ubuntu-26.04@sha256:e0fbc3cf5f83a6a580f9848234f14afa505b30fc01b0616efaffd726113cbbdb
+FROM gitea/runner-images:ubuntu-26.04@sha256:87bc20d747c76f1415d20a71ad4708f174c52ba59d158393b9dd237fe13b7182
 
 # Install packages from other images
 COPY --from=ghcr.io/fluxcd/flux-cli:v2.10.1 /usr/local/bin/flux /usr/local/bin/flux

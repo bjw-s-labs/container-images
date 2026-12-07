@@ -5,7 +5,7 @@ variable "GIT_SHA" {}
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=pgaskin/kepubify
-  default = "5.0.0"
+  default = "5.1.0"
 }
 
 group "default" {

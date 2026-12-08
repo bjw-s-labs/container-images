@@ -3,7 +3,7 @@ experimental = true
 
 [tools]
 gh = "2.106.1"
-go = "1.27.4"
+go = "1.27.5"
 jq = "1.8.2"
 lefthook = "2.3.2"
 oxfmt = "0.77.0"

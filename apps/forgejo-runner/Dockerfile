@@ -3,7 +3,7 @@
 FROM gitea/runner-images:ubuntu-26.04@sha256:87bc20d747c76f1415d20a71ad4708f174c52ba59d158393b9dd237fe13b7182
 
 # Install packages from other images
-COPY --from=ghcr.io/fluxcd/flux-cli:v2.10.1 /usr/local/bin/flux /usr/local/bin/flux
+COPY --from=ghcr.io/fluxcd/flux-cli:v2.10.2 /usr/local/bin/flux /usr/local/bin/flux
 COPY --from=docker.io/alpine/helm:4.1.1 /usr/bin/helm /usr/local/bin/helm
 COPY --from=ghcr.io/sigstore/cosign/cosign:v3.1.6 /ko-app/cosign /usr/local/bin/cosign
 COPY --from=ghcr.io/home-operations/flate:0.8.2 /flate /usr/local/bin/flate

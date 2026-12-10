@@ -32,7 +32,7 @@ RUN \
 
 # Install gh
 # renovate: datasource=github-releases depName=cli/cli
-ARG GH_CLI_VERSION=2.106.1
+ARG GH_CLI_VERSION=2.107.0
 RUN wget -qO- \
     "https://github.com/cli/cli/releases/download/v${GH_CLI_VERSION}/gh_${GH_CLI_VERSION}_linux_${TARGETARCH}.tar.gz" \
     | tar xz --strip-components=2 -C /usr/local/bin "gh_${GH_CLI_VERSION}_linux_${TARGETARCH}/bin/gh"

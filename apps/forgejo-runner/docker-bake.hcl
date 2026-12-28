@@ -4,8 +4,10 @@ SOURCE = "https://gitea.com/gitea/runner-images"
 variable "GIT_SHA" {}
 
 variable "VERSION" {
-  default = "ubuntu-26.04"
+  // renovate: datasource=docker depName=gitea/runner-images versioning=docker
+  default = "ubuntu-26.04-v26.12.28"
 }
+PUBLISH_VERSION = regex("^ubuntu-[0-9.]+", VERSION)
 
 group "default" {
   targets = ["image-local"]
@@ -31,7 +33,7 @@ target "image" {
 target "image-local" {
   inherits = ["image"]
   output = ["type=docker"]
-  tags = ["${APP}:${VERSION}"]
+  tags = ["${APP}:${PUBLISH_VERSION}"]
 }
 
 target "image-all" {
@@ -42,7 +44,7 @@ target "image-all" {
   ]
   tags = [
     "ghcr.io/bjw-s-labs/${APP}:sha-${GIT_SHA}",
-    "ghcr.io/bjw-s-labs/${APP}:${VERSION}",
+    "ghcr.io/bjw-s-labs/${APP}:${PUBLISH_VERSION}",
   ]
 
 }
